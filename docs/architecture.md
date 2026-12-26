@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** starting point only. The architecture has not been designed yet; the tech lead will own this document.
+**Status:** starting point only. The architecture has not been designed yet; the tech lead will own this document
 
 ## Parts of the system
 
