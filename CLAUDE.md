@@ -1,0 +1,34 @@
+# Profile Builder
+
+A personal website where the owner publishes articles and showcases their profile. Visitors are employers, clients and professional peers.
+
+## Repo map
+
+| Path | What it holds |
+| --- | --- |
+| `profile-builder-app/` | Frontend: Next.js and TypeScript. Has its own `CLAUDE.md`. |
+| `profile-builder-server/` | Backend: Python. Has its own `CLAUDE.md`. |
+| `docs/architecture.md` | How the whole system fits together, and what is still undecided |
+| `docs/decisions/` | One file per significant technical decision. Create it with the first decision. |
+| `docs/features/` | One file per built feature. Create it with the first feature. |
+| `.claude/agents/` | Agent definitions |
+
+## Where requirements live
+
+- Jira project **PB** holds the epics, stories, acceptance criteria and status.
+- The source document is [Profile website MVP requirements](https://claude.ai/artifact/VEQeYKrA8SKhikJX6yXsyn).
+- Link to these from the docs. Do not copy them into the repo.
+
+## Working on a task
+
+1. **Before starting:** read the Jira story, `docs/architecture.md`, and any related file in `docs/features/` and `docs/decisions/`.
+2. **While working:** if you make a significant technical choice, record it in `docs/decisions/`. If something is listed as undecided in `docs/architecture.md`, ask; do not settle it silently.
+3. **Before calling it done:** update every doc your change affects, in the same commit as the code. If none needed changing, say so.
+
+## Writing docs
+
+- Describe what exists now. Mark anything planned as planned.
+- Put each fact in one place and link to it from elsewhere.
+- **Decision files** are named `0001-short-title.md` and cover context, decision, reasons and consequences. To change a decision, add a new file and mark the old one as replaced.
+- **Feature files** are named `short-title.md` and cover the Jira key, how the feature works, its key files in both codebases, and known limits.
+- Rules for only one codebase go in that codebase's `CLAUDE.md`.
