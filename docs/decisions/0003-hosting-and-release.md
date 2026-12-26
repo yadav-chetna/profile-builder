@@ -30,7 +30,7 @@ The target cost is $0 a month, excluding the domain. The owner confirmed that th
 
 ## Consequences
 
-- Vercel Hobby is for [non-commercial personal use only](https://vercel.com/docs/limits/fair-use-guidelines). Review the plan if the site starts to earn money.
+- Vercel Hobby is for [personal or non-commercial use only](https://vercel.com/legal/terms). Review the plan if the site starts to earn money.
 - Vercel Hobby can [restore only the immediately previous version](https://vercel.com/docs/instant-rollback). This does not undo database changes, so schema changes must keep working with the previous version of the code.
 - Neon Free includes [1 GB of storage and a monthly compute allowance](https://neon.com/pricing). If the allowance runs out, the database pauses: published pages stay up, but releases fail.
 - Video files need separate storage or a video host, which may end the $0 budget.
