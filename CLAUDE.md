@@ -25,6 +25,13 @@ A personal website where the owner publishes articles and showcases their profil
 2. **While working:** if you make a significant technical choice, record it in `docs/decisions/`. If something is listed as undecided in `docs/architecture.md`, ask; do not settle it silently.
 3. **Before calling it done:** update every doc your change affects, in the same commit as the code. If none needed changing, say so.
 
+## Pull requests
+
+- Make changes on a branch and open a pull request into `main`.
+- **Never merge a pull request**, turn on auto-merge, or bypass the branch rules. Only the owner merges, on GitHub.
+- Never change the GitHub branch rules, `.github/CODEOWNERS` or the merge blocks in `.claude/settings.json` unless the owner explicitly asks.
+- If a merge command is blocked, stop and tell the owner. Do not look for another way to merge.
+
 ## Writing docs
 
 - Describe what exists now. Mark anything planned as planned.
