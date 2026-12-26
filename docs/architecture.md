@@ -20,5 +20,6 @@ The owner has decided that the MVP includes all three parts. Nothing connects th
 - How the backend accesses the database and manages schema changes
 - Hosting and deployment for each part
 - Testing approach
+##mergecheck
 
 When one of these is settled, record it in `docs/decisions/` and update this document.
