@@ -9,7 +9,7 @@ A personal website where the owner publishes articles and showcases their profil
 | `profile-builder-app/` | Frontend: Next.js and TypeScript. Has its own `CLAUDE.md`. |
 | `profile-builder-server/` | Backend: Python. Has its own `CLAUDE.md`. |
 | `docs/architecture.md` | How the whole system fits together, and what is still undecided |
-| `docs/decisions/` | One file per significant technical decision. Create it with the first decision. |
+| `docs/decisions/` | One file per significant technical decision |
 | `docs/features/` | One file per built feature. Create it with the first feature. |
 | `.claude/agents/` | Agent definitions |
 
