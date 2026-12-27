@@ -36,7 +36,9 @@ Planned: the local sync includes drafts, so the owner can preview them in the fi
 | --- | --- | --- |
 | Backend | pytest | Exists |
 | Frontend code | Vitest | Exists |
-| Whole pages in a browser | Playwright | Exists |
+| Whole pages in a browser | Playwright, in Chromium and WebKit | Exists |
+
+WebKit is the engine Safari uses. It is close to Safari on an iPhone, but not identical. Moving between links with the Tab key is tested only in Chromium.
 
 Planned: GitHub Actions runs them on every pull request.
 
