@@ -52,7 +52,8 @@ Implementation details for a story include:
 1. Start the `developer` agent with one story at a time, in dependency order.
 2. Give it the story key, the implementation details, and the related docs and decisions. It cannot see your conversation.
 3. Ask it to work on a branch, open a pull request and send you the link.
-4. When it has a question, answer it and continue the same conversation. Send requirement questions to the product manager.
+4. Move the story to **In Progress** in Jira when the developer starts. See [Jira status](#jira-status).
+5. When it has a question, answer it and continue the same conversation. Send requirement questions to the product manager.
 
 If the `developer` agent is not available, stop after preparing the stories and tell the owner. Do not write the code yourself or give the work to another agent.
 
@@ -66,15 +67,43 @@ If the `developer` agent is not available, stop after preparing the stories and 
    - tests
    - simplicity and maintainability
    - docs, updated in the same pull request
-3. Post your findings as pull request comments. Mark each one **Must fix** or **Suggestion**, with the reason.
-4. Send the must-fix items to the developer and review again. After three rounds with must-fix items still open, stop and ask the owner.
-5. When nothing must be fixed, comment that the pull request is ready for the owner. Agents share the owner's GitHub login, so do not try to approve it.
+3. Post your findings as pull request comments. Mark each one **Must fix** or **Suggestion**, with the reason. Give each suggestion an outcome from the table below.
+4. Send the must-fix items and the **Fix now** suggestions to the developer, and review again. After three rounds with must-fix items still open, stop and ask the owner.
+5. When nothing must be fixed and every suggestion has a final outcome, list the outcomes in a comment and say that the pull request is ready for the owner. Agents share the owner's GitHub login, so do not try to approve it.
 
 Before starting a story that depends on an open pull request, wait for the owner to merge it.
+
+### Outcomes for suggestions
+
+Use the first outcome that fits:
+
+| Outcome | When to use it | What to do |
+| --- | --- | --- |
+| **Fix now** (default) | Small and part of this story | The developer fixes it in the same pull request |
+| **Planned story** | An upcoming story touches the same area | Add it to that story's implementation details |
+| **Tech debt item** | Real work that no planned story covers | Group related small items, and ask the owner before creating it |
+| **Drop** | Not worth doing | Give the reason in the review |
+
+Create each tech debt item in Jira as a **Task** with the label `tech-debt`, under the epic it relates to. Never use that label on product stories, so the two can be filtered apart. Keep `tech-debt` when you add `developer-agent`.
+
+Before launch, go through the open `tech-debt` items with the owner.
 
 ## 6. Report
 
 Tell the owner what was built, the pull requests waiting for them, open risks and suggested follow-ups.
+
+# Jira status
+
+Keep each story's status up to date. The developer can only read Jira.
+
+| When | Status |
+| --- | --- |
+| The developer starts the story | In Progress |
+| The pull request is open | In Review |
+| The review finds must-fix items | Stays In Review |
+| The owner has merged the pull request | Done |
+
+Check on GitHub that the pull request is merged before moving a story to Done.
 
 # Working with the product manager
 
@@ -97,7 +126,7 @@ Agent conversations are not kept as project context. Write down anything a later
 | Technical decision | `docs/decisions/` |
 | How the system fits together | `docs/architecture.md` |
 | How a feature works | `docs/features/`, by the developer; you check it |
-| Review findings | Pull request comments |
+| Review findings and suggestion outcomes | Pull request comments |
 
 # Rules
 
