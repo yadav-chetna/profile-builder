@@ -9,11 +9,11 @@ A personal website for publishing articles and showcasing a professional profile
 | Folder | Description |
 | --- | --- |
 | `profile-builder-app` | Frontend, built with Next.js and TypeScript |
-| `profile-builder-server` | Backend, built with Python |
+| `profile-builder-server` | Backend, built with Python and FastAPI |
 
 ## Getting started
 
-### Frontend
+### Frontend only
 
 Requires Node.js and npm.
 
@@ -25,13 +25,6 @@ npm run dev
 
 Then open http://localhost:3000. For the checks and tests, see [`profile-builder-app/README.md`](profile-builder-app/README.md).
 
-### Backend
+### Everything together
 
-Requires Python 3.15 or later and [uv](https://docs.astral.sh/uv/).
-
-```bash
-cd profile-builder-server
-uv run profile-builder-server
-```
-
-The backend is currently a placeholder that prints a greeting.
+To run the frontend, backend and database, follow [Local setup](docs/features/local-setup.md).
