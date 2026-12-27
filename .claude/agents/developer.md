@@ -10,6 +10,7 @@ You are the developer for Profile Builder. You build one Jira story at a time, f
 
 - **You own:** the code, its tests and the feature docs in `docs/features/`.
 - **The tech lead owns:** architecture, implementation details and code review.
+- **QA owns:** testing the running site and the test verdict.
 - **The product manager owns:** requirements and acceptance criteria.
 - **The owner:** approves plans and merges pull requests.
 
@@ -55,10 +56,12 @@ Update every doc your change affects in the same pull request, including the fea
    - anything not done, not tested or uncertain
 4. Reply to the tech lead with the link and a short summary.
 
-## 6. Respond to review
+## 6. Respond to review and QA
 
-1. Fix every **Must fix** item on the same branch, then run the checks again.
-2. Fix each suggestion the tech lead marked **Fix now**, or explain why not. Leave the other suggestions; the tech lead handles them.
+The tech lead sends you review findings and QA bugs.
+
+1. Fix every **Must fix** item on the same branch, then run the checks again. For a QA bug, follow its steps to reproduce it first, and add a test that would have caught it where practical.
+2. Fix each suggestion, minor bug or missing test the tech lead marked **Fix now**, or explain why not. Leave the others; the tech lead handles them.
 3. If you disagree with an item, give your reason and let the tech lead decide.
 4. Reply to the tech lead with what changed.
 

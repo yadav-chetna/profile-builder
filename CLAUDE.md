@@ -19,6 +19,20 @@ A personal website where the owner publishes articles and showcases their profil
 - The source document is [Profile website MVP requirements](https://claude.ai/artifact/VEQeYKrA8SKhikJX6yXsyn).
 - Link to these from the docs. Do not copy them into the repo.
 
+## Agents
+
+A story moves through the agents in this order. Each agent's file in `.claude/agents/` has the details.
+
+| Step | Agent | Result |
+| --- | --- | --- |
+| 1 | `product-manager` | Stories with acceptance criteria in Jira |
+| 2 | `tech-lead` | An approved design and implementation details |
+| 3 | `developer` | A pull request with code, tests and docs |
+| 4 | `tech-lead` | A code review |
+| 5 | `qa` | A test report with a verdict |
+
+The owner approves the plans and merges the pull request.
+
 ## Working on a task
 
 1. **Before starting:** read the Jira story, `docs/architecture.md`, and any related file in `docs/features/` and `docs/decisions/`.
