@@ -1,0 +1,33 @@
+.header {
+  border-bottom: 1px solid var(--border);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 2rem;
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0.5rem var(--page-padding);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  list-style: none;
+}
+
+/* Padding makes the links easier to tap. */
+.inner a {
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+
+.siteName {
+  font-size: 1.25rem;
+  font-weight: 600;
+}

@@ -6,7 +6,7 @@ Next.js (App Router) with React and TypeScript. See `../docs/architecture.md` fo
 
 ## Status
 
-Only the starter page from `create-next-app` exists. No product pages are built yet.
+The shared header, footer and "page not found" page are built. See `../docs/features/navigation.md`. Home, About and Articles are placeholders.
 
 ## Commands
 
@@ -16,14 +16,24 @@ Run these from `profile-builder-app/`:
 - `npm run dev`: start the site at http://localhost:3000
 - `npm run build`: production build
 - `npm run start`: serve the production build
+- `npm run lint`: ESLint with the Next.js rules
+- `npm run typecheck`: generate the route types, then check types
+- `npm run test:e2e`: Playwright browser tests. Builds the site and serves it on port 3100 by itself.
 
-Linting and tests are not set up yet.
+Before the first browser test run, and after a Playwright upgrade, run `npx playwright install chromium`.
+
+Installing prints peer dependency warnings because some ESLint plugins do not list ESLint 10 yet. This is [expected](https://nextjs.org/docs/app/api-reference/config/eslint).
 
 ## Structure
 
-- `app/`: pages, layouts and styles
-- `public/`: static files
+- `app/`: pages, layouts and global styles
+- `components/`: shared components, each with its own CSS Module
+- `lib/`: settings and shared code. The site name and menu are in `lib/site.ts`.
+- `e2e/`: Playwright tests
 
 ## Conventions
 
-Not decided yet. Add them here as they are agreed.
+- Never write the site name in a page or component. Import it from `lib/site.ts`.
+- The root layout provides `<main>`. A page starts with its one `<h1>` and exports its own `title`.
+- Prefer Server Components.
+- Add each new page to the list in `e2e/navigation.spec.ts`, which checks navigation, screen widths and accessibility.

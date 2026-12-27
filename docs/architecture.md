@@ -1,13 +1,13 @@
 # Architecture
 
-**Status:** the base architecture is decided but not built. Today the frontend is a starter page, the backend is a placeholder, and nothing connects them. Everything below is planned unless marked as existing.
+**Status:** the base architecture is decided but mostly not built. Today the frontend has the [site navigation](features/navigation.md) and placeholder pages, the backend is a placeholder, and nothing connects them. Everything below is planned unless marked as existing.
 
 ## Parts of the system
 
 | Part | Technology | Location | Responsible for | State today |
 | --- | --- | --- | --- | --- |
 | Articles | Markdown files | `content/articles/` | The master copy of every article and its images | Not created |
-| Frontend | Next.js, TypeScript, CSS Modules | `profile-builder-app/` | All pages, and the About text in its own content file | Starter page only |
+| Frontend | Next.js, TypeScript, CSS Modules | `profile-builder-app/` | All pages, and the About text in its own content file | Navigation and placeholder pages |
 | Backend | Python, FastAPI | `profile-builder-server/` | The API, article sync and all database access | Placeholder only |
 | Database | PostgreSQL | Neon | A synced copy of articles; later, visitor data such as comments | Not set up |
 
@@ -30,13 +30,13 @@ PostgreSQL runs in Docker. The local sync includes drafts, so the owner can prev
 
 ## Testing
 
-| What | Tool |
-| --- | --- |
-| Backend | pytest |
-| Frontend code | Vitest |
-| Whole pages in a browser | Playwright |
+| What | Tool | State today |
+| --- | --- | --- |
+| Backend | pytest | Planned |
+| Frontend code | Vitest | Planned |
+| Whole pages in a browser | Playwright | Exists |
 
-GitHub Actions runs them on every pull request.
+Planned: GitHub Actions runs them on every pull request.
 
 ## Planning for later features
 
