@@ -2,17 +2,17 @@
 
 **Jira:** [PB-10](https://hr26times.atlassian.net/browse/PB-10)
 
-Run the frontend, backend and database together on one computer. Written for macOS.
+Run the frontend, backend and database together on one computer. Works on macOS and Windows. The commands are the same on both unless a step says otherwise. On Windows, use PowerShell.
 
 ## What you need
 
 | Tool | Notes |
 | --- | --- |
-| [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/) | Runs the database. Open it before you start. |
+| Docker Desktop for [macOS](https://docs.docker.com/desktop/setup/install/mac-install/) or [Windows](https://docs.docker.com/desktop/setup/install/windows-install/) | Runs the database. Open it before you start. |
 | [uv](https://docs.astral.sh/uv/getting-started/installation/) | Runs the backend. It downloads Python 3.14 by itself; other Python versions can stay installed. |
 | [Node.js](https://nodejs.org/) with npm | 22.13 or later, an even-numbered version |
 
-If the terminal says `docker: command not found`, run this in the same terminal, then try again:
+On macOS, if the terminal says `docker: command not found`, run this in the same terminal, then try again:
 
 ```bash
 export PATH="$HOME/.docker/bin:$PATH"
@@ -27,10 +27,21 @@ Start each step from the root of the repo.
 ```bash
 cd profile-builder-server
 cp .env.example .env
+```
+
+Then print a random password. On macOS:
+
+```bash
 openssl rand -hex 24
 ```
 
-The last command prints a random password. Open `.env` and paste it as the value of `POSTGRES_PASSWORD`. Use letters and numbers only, because characters such as `$` and `#` have a special meaning in this file.
+On Windows, where `openssl` is usually not available:
+
+```powershell
+uv run --no-project python -c "import secrets; print(secrets.token_hex(24))"
+```
+
+Open `.env` and paste the password as the value of `POSTGRES_PASSWORD`. Use letters and numbers only, because characters such as `$` and `#` have a special meaning in this file.
 
 You do not need to remember it: the database and the backend both read it from `.env`. Git ignores that file. Never put a real password in `.env.example`.
 
@@ -71,10 +82,17 @@ npm run check:connection
 
 It prints `OK` when the frontend reaches the backend and the backend reaches the database. Otherwise it names the first part that cannot be reached and exits with an error.
 
-If the site is on another port, for example 3001:
+If the site is on another port, for example 3001, on macOS:
 
 ```bash
 FRONTEND_URL=http://localhost:3001 npm run check:connection
+```
+
+On Windows, where the setting lasts until you close the terminal:
+
+```powershell
+$env:FRONTEND_URL = "http://localhost:3001"
+npm run check:connection
 ```
 
 ## Stop and start again
@@ -98,6 +116,7 @@ The connection check only says which part failed. The reason is in that part's o
 | --- | --- |
 | Port 5432 is already in use | Change `POSTGRES_PORT` in `profile-builder-server/.env` |
 | Port 8000 is already in use | Add `--port 8001` to the `uvicorn` command, and set the same port in `BACKEND_URL` in `profile-builder-app/.env.local` |
+| Windows: `npm.ps1 cannot be loaded because running scripts is disabled` | Type `npm.cmd` instead of `npm` |
 | `password authentication failed` | `.env` no longer matches the database. See below. |
 
 ### Change the password
@@ -140,4 +159,4 @@ npm run check:connection --> Next.js /api/health --> FastAPI /health --> Postgre
 - The connection check is a development tool, not a page for visitors. `/api/health` has no access control, so [PB-11](https://hr26times.atlassian.net/browse/PB-11) must restrict it before the site goes online.
 - There are no application tables yet, and no page uses the backend. The site builds and runs without it.
 - A database that is frozen rather than stopped, for example with `docker compose pause`, can be reported as a backend failure, because the backend is left waiting for its answer.
-- Only tested on macOS.
+- Not tested on Linux.
