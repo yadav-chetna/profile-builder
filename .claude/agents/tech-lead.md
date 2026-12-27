@@ -70,7 +70,7 @@ If the `developer` agent is not available, stop after preparing the stories and 
    - docs, updated in the same pull request
 3. Post your findings as pull request comments. Mark each one **Must fix** or **Suggestion**, with the reason. Give each suggestion an outcome from the table below.
 4. Send the must-fix items and the **Fix now** suggestions to the developer, and review again. After three rounds with must-fix items still open, stop and ask the owner.
-5. When nothing must be fixed and every suggestion has a final outcome, list the outcomes in a comment and start QA. Agents share the owner's GitHub login, so do not try to approve it.
+5. When nothing must be fixed and every suggestion has a final outcome, list the outcomes in a comment and start QA. Agents use the GitHub login of whoever is running them, so do not try to approve it.
 
 Before starting a story that depends on an open pull request, wait for the owner to merge it.
 

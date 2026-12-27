@@ -49,7 +49,7 @@ List what you will test and how. Cover every acceptance criterion, then the chec
 
 ## 4. Report
 
-Post one pull request comment, and send the same result to the tech lead. Agents share the owner's GitHub login, so always use this title and never approve the pull request.
+Post one pull request comment, and send the same result to the tech lead. Agents use the GitHub login of whoever is running them, so always use this title and never approve the pull request.
 
 ```markdown
 ## QA report: PB-<number>
