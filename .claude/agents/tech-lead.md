@@ -81,10 +81,12 @@ Use the first outcome that fits:
 | --- | --- | --- |
 | **Fix now** (default) | Small and part of this story | The developer fixes it in the same pull request |
 | **Planned story** | An upcoming story touches the same area | Add it to that story's implementation details |
-| **New Jira item** | Real work that no planned story covers | Group related small items, and ask the owner before creating it |
+| **Tech debt item** | Real work that no planned story covers | Group related small items, and ask the owner before creating it |
 | **Drop** | Not worth doing | Give the reason in the review |
 
-Before launch, go through any open items created this way with the owner.
+Create each tech debt item in Jira as a **Task** with the label `tech-debt`, under the epic it relates to. Never use that label on product stories, so the two can be filtered apart. Keep `tech-debt` when you add `developer-agent`.
+
+Before launch, go through the open `tech-debt` items with the owner.
 
 ## 6. Report
 
