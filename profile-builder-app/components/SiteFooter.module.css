@@ -1,0 +1,15 @@
+.footer {
+  border-top: 1px solid var(--border);
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 1.5rem var(--page-padding);
+}
+
+.heading {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+}
