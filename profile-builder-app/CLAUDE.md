@@ -22,9 +22,9 @@ Run these from `profile-builder-app/`:
 - `npm run typecheck`: generate the route types, then check types
 - `npm run test`: Vitest tests. They need no running backend.
 - `npm run check:connection`: check that the running frontend, backend and database can reach each other. Set `FRONTEND_URL` if the site is not on port 3000.
-- `npm run test:e2e`: Playwright browser tests. Builds the site and serves it on port 3100 by itself.
+- `npm run test:e2e`: Playwright browser tests in Chromium and WebKit, the engine Safari uses. Builds the site and serves it on port 3100 by itself.
 
-Before the first browser test run, and after a Playwright upgrade, run `npx playwright install chromium`.
+Before the first browser test run, and after a Playwright upgrade, run `npx playwright install chromium webkit`.
 
 Installing prints peer dependency warnings because some ESLint plugins do not list ESLint 10 yet. This is [expected](https://nextjs.org/docs/app/api-reference/config/eslint).
 

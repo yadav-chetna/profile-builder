@@ -19,7 +19,7 @@ Then open http://localhost:3000. The pages work without the backend. To run the 
 npm run lint
 npm run typecheck
 npm run test
-npx playwright install chromium   # first time only
+npx playwright install chromium webkit   # first time only
 npm run test:e2e
 ```
 
