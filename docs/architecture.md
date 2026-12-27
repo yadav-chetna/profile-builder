@@ -1,15 +1,15 @@
 # Architecture
 
-**Status:** the base architecture is decided but mostly not built. Today the frontend has the [site navigation](features/navigation.md) and placeholder pages, the backend is a placeholder, and nothing connects them. Everything below is planned unless marked as existing.
+**Status:** the base architecture is decided but mostly not built. Today the frontend has the [site navigation](features/navigation.md) and placeholder pages. The frontend, backend and database [run together locally](features/local-setup.md), connected only by a health check. Everything below is planned unless marked as existing.
 
 ## Parts of the system
 
 | Part | Technology | Location | Responsible for | State today |
 | --- | --- | --- | --- | --- |
 | Articles | Markdown files | `content/articles/` | The master copy of every article and its images | Not created |
-| Frontend | Next.js, TypeScript, CSS Modules | `profile-builder-app/` | All pages, and the About text in its own content file | Navigation and placeholder pages |
-| Backend | Python, FastAPI | `profile-builder-server/` | The API, article sync and all database access | Placeholder only |
-| Database | PostgreSQL | Neon | A synced copy of articles; later, visitor data such as comments | Not set up |
+| Frontend | Next.js, TypeScript, CSS Modules | `profile-builder-app/` | All pages, and the About text in its own content file | Navigation, placeholder pages and a health check |
+| Backend | Python, FastAPI | `profile-builder-server/` | The API, article sync and all database access | Database connection and a health check. No article API or sync. |
+| Database | PostgreSQL | Neon | A synced copy of articles; later, visitor data such as comments | Runs locally with no tables. Neon is not set up. |
 
 ## How they connect
 
@@ -26,14 +26,16 @@ Visitor --> Next.js pre-built pages <-- REST API (FastAPI)
 
 ## Local development
 
-PostgreSQL runs in Docker. The local sync includes drafts, so the owner can preview them in the final layout.
+PostgreSQL runs in Docker, and the frontend and backend run directly on the computer. See [Local setup](features/local-setup.md).
+
+Planned: the local sync includes drafts, so the owner can preview them in the final layout.
 
 ## Testing
 
 | What | Tool | State today |
 | --- | --- | --- |
-| Backend | pytest | Planned |
-| Frontend code | Vitest | Planned |
+| Backend | pytest | Exists |
+| Frontend code | Vitest | Exists |
 | Whole pages in a browser | Playwright | Exists |
 
 Planned: GitHub Actions runs them on every pull request.

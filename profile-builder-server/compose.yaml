@@ -1,0 +1,25 @@
+# Local development database. Settings come from .env; see .env.example.
+name: profile-builder
+
+services:
+  database:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Copy .env.example to .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Copy .env.example to .env}
+    ports:
+      # 127.0.0.1 keeps the database reachable from this computer only.
+      - "127.0.0.1:${POSTGRES_PORT:?Copy .env.example to .env}:5432"
+    volumes:
+      # PostgreSQL 18 images use this path, not the older /var/lib/postgresql/data.
+      - database-data:/var/lib/postgresql
+    healthcheck:
+      # Checks over TCP, because the image's first-run setup only answers on a socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  database-data:

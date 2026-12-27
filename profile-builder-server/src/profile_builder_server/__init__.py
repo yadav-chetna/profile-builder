@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from profile-builder-server!")
+"""Backend for Profile Builder."""
