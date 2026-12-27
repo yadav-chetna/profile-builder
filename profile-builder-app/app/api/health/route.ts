@@ -2,8 +2,8 @@ import { connection } from "next/server";
 
 type Status = "up" | "down";
 
-// Longer than the backend's own database timeout, so a database that does not
-// answer is reported as the database's failure.
+// Longer than the backend's own database connection timeout, so a database that
+// does not accept connections is reported as the database's failure.
 const BACKEND_TIMEOUT_MS = 5_000;
 
 export async function GET() {

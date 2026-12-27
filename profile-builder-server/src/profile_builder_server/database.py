@@ -4,8 +4,8 @@ from sqlalchemy import URL, Engine, create_engine
 
 from profile_builder_server.settings import Settings
 
-# Shorter than the frontend's health check timeout, so an unreachable database
-# is reported as the database's failure and not the backend's.
+# Shorter than the frontend's health check timeout, so a database that does not
+# accept connections is reported as the database's failure, not the backend's.
 CONNECT_TIMEOUT_SECONDS = 2
 
 

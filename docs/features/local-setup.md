@@ -139,4 +139,5 @@ npm run check:connection --> Next.js /api/health --> FastAPI /health --> Postgre
 
 - The connection check is a development tool, not a page for visitors. `/api/health` has no access control, so [PB-11](https://hr26times.atlassian.net/browse/PB-11) must restrict it before the site goes online.
 - There are no application tables yet, and no page uses the backend. The site builds and runs without it.
+- A database that is frozen rather than stopped, for example with `docker compose pause`, can be reported as a backend failure, because the backend is left waiting for its answer.
 - Only tested on macOS.
