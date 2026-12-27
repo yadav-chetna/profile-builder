@@ -1,6 +1,6 @@
 # 0002: Use FastAPI, SQLAlchemy and a REST API
 
-**Status:** Accepted, not built yet
+**Status:** Accepted, partly built. See [Architecture](../architecture.md) for what exists.
 **Date:** 2026-12-26
 
 ## Context
@@ -9,7 +9,7 @@ The backend needs a web framework, database access, and a way to talk to the Nex
 
 ## Decision
 
-- **Language:** Python 3.14. The project currently requires 3.15, which Vercel [does not support](https://vercel.com/docs/functions/runtimes/python) (see [0003](0003-hosting-and-release.md)).
+- **Language:** Python 3.14, because Vercel [does not support 3.15](https://vercel.com/docs/functions/runtimes/python) (see [0003](0003-hosting-and-release.md)).
 - **Framework:** FastAPI.
 - **Database access:** SQLAlchemy, with Alembic for schema changes.
 - **Communication:** REST with JSON. Only the Next.js server calls the backend; browsers do not.
@@ -28,4 +28,3 @@ The backend needs a web framework, database access, and a way to talk to the Nex
 
 - A change to the API can be caught by type checks in the frontend.
 - Later features that visitors write to, such as comments, go through the Next.js server.
-- Moving to Python 3.14 means changing the backend's version files.
