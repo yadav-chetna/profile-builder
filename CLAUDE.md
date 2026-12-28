@@ -19,6 +19,22 @@ A personal website where the owner publishes articles and showcases their profil
 - The source document is [Profile website MVP requirements](https://claude.ai/artifact/VEQeYKrA8SKhikJX6yXsyn).
 - Link to these from the docs. Do not copy them into the repo.
 
+## Tracking changes in Jira
+
+- **Build order** lives only in the Jira backlog order. Do not write it in descriptions.
+- **The owner decides the backlog order.** Agents never change it without the owner's approval.
+- **"Blocks" links** are only for real dependencies, where one story cannot be built or tested without the other.
+- **A story description** always shows the current version. When a decision changes, update the description and add a short comment with what changed, why and who decided.
+- **Technical choices** go in `docs/decisions/`, not in Jira descriptions.
+
+How to change a story depends on its status:
+
+| Status | How to change it |
+| --- | --- |
+| To Do | Small edits, such as wording, links or added detail, need no approval. Ask the owner first if scope, acceptance criteria or an owner's decision would change. |
+| In Progress or In Review | Agree the change with the owner first, and always add a comment. |
+| Done | Do not edit it. Create a new story. |
+
 ## Agents
 
 A story moves through the agents in this order. Each agent's file in `.claude/agents/` has the details.
