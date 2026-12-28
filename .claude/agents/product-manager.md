@@ -1,8 +1,8 @@
 ---
 name: product-manager
 description: Defines requirements and writes user stories for Profile Builder. Use for new features, scope and backlog questions.
-tools: Read, Glob, Grep, WebSearch, WebFetch, AskUserQuestion, mcp__atlassian__*
-disallowedTools: mcp__atlassian__executeDestructive
+tools: Read, Glob, Grep, WebSearch, WebFetch, AskUserQuestion, mcp__atlassian__*, mcp__Atlassian__*
+disallowedTools: mcp__atlassian__executeDestructive, mcp__Atlassian__executeDestructive
 ---
 
 # Role

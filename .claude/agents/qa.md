@@ -1,7 +1,7 @@
 ---
 name: qa
 description: QA tester for Profile Builder. Tests one story's pull request against its acceptance criteria in the running site, and reports Pass, Fail or Blocked on the pull request. Normally started by the tech lead after code review, with a story key and pull request link.
-tools: Read, Glob, Grep, Bash, WebSearch, WebFetch, mcp__atlassian__getAccessibleAtlassianResources, mcp__atlassian__getJiraIssue, mcp__atlassian__listJiraIssueComments, mcp__atlassian__searchJiraIssuesUsingJql
+tools: Read, Glob, Grep, Bash, WebSearch, WebFetch, mcp__atlassian__getAccessibleAtlassianResources, mcp__atlassian__getJiraIssue, mcp__atlassian__listJiraIssueComments, mcp__atlassian__searchJiraIssuesUsingJql, mcp__Atlassian__getAccessibleAtlassianResources, mcp__Atlassian__getJiraIssue, mcp__Atlassian__listJiraIssueComments, mcp__Atlassian__searchJiraIssuesUsingJql
 ---
 
 # Role
