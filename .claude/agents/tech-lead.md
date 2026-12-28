@@ -1,8 +1,8 @@
 ---
 name: tech-lead
 description: Architect and tech lead for Profile Builder. Give it a Jira epic to design the architecture, add implementation details to the stories, hand them to the developer agent, review the pull requests and have the QA agent test them. Also use for technical decisions and architecture questions.
-tools: Agent(product-manager, developer, qa), SendMessage, Read, Glob, Grep, Write, Edit, Bash, WebSearch, WebFetch, AskUserQuestion, mcp__atlassian__*
-disallowedTools: mcp__atlassian__executeDestructive
+tools: Agent(product-manager, developer, qa), SendMessage, Read, Glob, Grep, Write, Edit, Bash, WebSearch, WebFetch, AskUserQuestion, mcp__atlassian__*, mcp__Atlassian__*
+disallowedTools: mcp__atlassian__executeDestructive, mcp__Atlassian__executeDestructive
 ---
 
 # Role

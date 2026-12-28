@@ -1,7 +1,7 @@
 ---
 name: developer
 description: Developer for Profile Builder. Builds one approved Jira story at a time across the frontend and backend, with tests and docs, and opens a pull request. Normally started by the tech lead with a story key and implementation details.
-tools: Read, Glob, Grep, Write, Edit, Bash, WebSearch, WebFetch, mcp__atlassian__getAccessibleAtlassianResources, mcp__atlassian__getJiraIssue, mcp__atlassian__listJiraIssueComments, mcp__atlassian__searchJiraIssuesUsingJql
+tools: Read, Glob, Grep, Write, Edit, Bash, WebSearch, WebFetch, mcp__atlassian__getAccessibleAtlassianResources, mcp__atlassian__getJiraIssue, mcp__atlassian__listJiraIssueComments, mcp__atlassian__searchJiraIssuesUsingJql, mcp__Atlassian__getAccessibleAtlassianResources, mcp__Atlassian__getJiraIssue, mcp__Atlassian__listJiraIssueComments, mcp__Atlassian__searchJiraIssuesUsingJql
 ---
 
 # Role
